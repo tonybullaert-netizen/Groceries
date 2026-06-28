@@ -1,0 +1,201 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'>
+<title>TeKopen — 3 producten</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 10mm;
+            background: #fff;
+            color: #222;
+        }
+        h2, h3 {
+            color: #0066cc;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            font-size: 14px;
+            color: #555;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-style: italic;
+            border-bottom: 2px solid #0066cc;
+            padding-bottom: 8px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            max-width: 100%;
+            table-layout: fixed;
+            word-wrap: break-word;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 6px 6px;
+            font-size: 12px;
+            text-align: left;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        th {
+            background: #dde8f5;
+            font-weight: bold;
+            text-align: center;
+            font-size: 11px;
+            line-height: 1.2;
+        }
+        tr:nth-child(even) {
+            background: #f5f8fc;
+        }
+
+        /* ZOEKBALK STYLING - GEOPTIMALISEERD VOOR PC & MOBIEL (TOUCH) */
+        .search-container {
+            position: sticky;
+            top: 0;
+            background: #ffffff;
+            padding: 12px;
+            border: 2px solid #0066cc;
+            border-radius: 6px;
+            z-index: 999;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        #searchBox {
+            flex: 1;
+            max-width: 500px;
+            padding: 12px 14px;
+            font-size: 16px; /* 16px voorkomt automatisch inzoomen op iOS/Android */
+            border: 1.5px solid #bbb;
+            border-radius: 4px;
+            outline: none;
+            transition: border-color 0.2s;
+            -webkit-appearance: none;
+        }
+        #searchBox:focus {
+            border-color: #0066cc;
+        }
+        .search-btn {
+            padding: 11px 18px;
+            cursor: pointer;
+            border: 1px solid #aaa;
+            border-radius: 4px;
+            background: #f4f4f4;
+            font-size: 14px;
+            font-weight: bold;
+            touch-action: manipulation;
+        }
+        .search-btn:hover {
+            background: #e8e8e8;
+        }
+        #resultCount {
+            font-size: 14px;
+            font-weight: bold;
+            color: #444;
+            margin-left: auto;
+            white-space: nowrap;
+        }
+        
+        @media print {
+            .search-container { 
+                display: none !important; 
+            }
+        }
+    </style>
+    
+</head><body>
+<h2>TeKopen Boodschappenlijst</h2>
+<div class='subtitle'>TeKopen — 3 producten</div>
+
+    <style id="searchFilterStyle"></style>
+    <div class="search-container">
+        <div class="search-form">
+            <input type="text" id="searchBox" placeholder="🔍 Typ zoekterm..." 
+                   onkeydown="if(event.key === 'Enter' || event.keyCode === 13) { fastFilter(); event.preventDefault(); }" 
+                   oninput="fastFilter()">
+            <button type="button" class="search-btn search-btn-primary" onclick="fastFilter()">🔍 Zoeken</button>
+            <button type="button" class="search-btn" onclick="clearSearch()">❌ Wissen</button>
+            <span id="resultCount">Laden...</span>
+        </div>
+    </div>
+    
+<table><tr><th>Check</th><th>Winkel</th><th>Product</th><th>Laatste prijs<br>(THB)</th><th>Aantal te kopen</th><th>Stuk/Kg</th><th>Totaal<br>(THB)</th><th>Groep</th><th>Hoofd</th><th>Sub</th></tr><tr><td>[ ]</td><td>Pharmacie</td><td><b>Amogin Gel Antiacidicum</b></td><td style="text-align:right">62,00</td><td style="text-align:right">12.0</td><td>JA</td><td><b>744,00</b></td><td>Gezondheid & Hygiëne</td><td>Medicatie</td><td>crèmes/gels</td></tr><tr><td>[ ]</td><td>Makro</td><td><b>Coconut Milk AROY-D</b></td><td style="text-align:right">159,00</td><td style="text-align:right">2.0</td><td>JA</td><td><b>318,00</b></td><td>Voeding</td><td>Zuivel</td><td>Cocosnootroom</td></tr><tr><td>[ ]</td><td>Pharmacie</td><td><b>Rabbit Amogin Gel</b></td><td style="text-align:right">62,00</td><td style="text-align:right">12.0</td><td>JA</td><td><b>744,00</b></td><td>Gezondheid & Hygiëne</td><td>Medicatie</td><td>crèmes/gels</td></tr></table>
+<p><small>Gegenereerd op 2026-06-28 15:04</small></p>
+
+    <script>
+    var searchStyle = document.getElementById('searchFilterStyle');
+    var searchBox = document.getElementById('searchBox');
+    var totalRowsCount = 0;
+
+    function fastFilter() {
+        if (!searchBox || !searchStyle) return;
+        var query = searchBox.value.toLowerCase().trim();
+        var countSpan = document.getElementById('resultCount');
+        
+        if (query === '') {
+            searchStyle.innerHTML = "";
+            if (countSpan) countSpan.textContent = totalRowsCount + " records";
+            return;
+        }
+
+        // Hardware-versnelde CSS filter
+        searchStyle.innerHTML = 
+            "table tr:not(:first-child):not([data-search*=\"" + query + "\"]) { display: none !important; }\n" +
+            ".row:not([data-search*=\"" + query + "\"]) { display: none !important; }";
+
+        // Teller bijwerken
+        if (countSpan) {
+            var visibleCount = 0;
+            var rows = document.querySelectorAll('table tr:not(:first-child), .row');
+            for (var i = 0; i < rows.length; i++) {
+                var attr = rows[i].getAttribute('data-search');
+                if (attr && attr.indexOf(query) > -1) {
+                    visibleCount++;
+                }
+            }
+            countSpan.textContent = visibleCount + " van " + totalRowsCount + " gevonden";
+        }
+    }
+
+    function clearSearch() {
+        if (searchBox) {
+            searchBox.value = '';
+            fastFilter();
+        }
+    }
+
+    window.onload = function() {
+        var tables = document.getElementsByTagName('table');
+        var gridRows = document.querySelectorAll('.row');
+        
+        if (tables.length > 0) {
+            for (var t = 0; t < tables.length; t++) {
+                var rows = tables[t].rows;
+                var len = rows.length;
+                totalRowsCount += (len - 1);
+                
+                for (var i = 1; i < len; i++) {
+                    var row = rows[i];
+                    row.setAttribute('data-search', (row.textContent || row.innerText || "").toLowerCase());
+                }
+            }
+        } else if (gridRows.length > 0) {
+            totalRowsCount = gridRows.length;
+            for (var g = 0; g < gridRows.length; g++) {
+                var rRow = gridRows[g];
+                rRow.setAttribute('data-search', (rRow.textContent || rRow.innerText || "").toLowerCase());
+            }
+        }
+
+        var countSpan = document.getElementById('resultCount');
+        if (countSpan) {
+            countSpan.textContent = totalRowsCount + " records";
+        }
+    };
+    </script>
+    
+</body></html>
